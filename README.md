@@ -42,6 +42,19 @@ Training stopped early at epoch 50 of 100. The best checkpoint is from epoch 35 
 
 **Experiments.** [`notebooks/experiments/`](notebooks/experiments/) holds 13 other variants tried along the way: a baseline without a replay buffer, weaker or stronger cycle constraints, a one-directional GAN, a feature-matching loss, a supervised paired U-Net, and deeper generators with multi-scale discriminators. Their recorded outcomes are summarized in [`notebooks/experiments/README.md`](notebooks/experiments/README.md).
 
+## Related work
+The project report compared three earlier emotional voice conversion methods:
+
+| | Luo et al. 2017 [7] | Luo et al. 2019 [8] | Zhou et al. 2020 [9] | This project |
+|---|---|---|---|---|
+| Model | DBN + NN | VA-GAN (VAE + GAN) | CycleGAN | CycleGAN |
+| Features | MCC + wavelet F0 (AS-CWT) | CWT-F0 + XWT-F0 | MCEP + CWT-F0 | Mel-spectrogram |
+| Parallel data needed | Yes | Yes | No | No |
+| Vocoder | STRAIGHT | STRAIGHT | WORLD | Griffin-Lim |
+| Data | Japanese | Japanese | English | RAVDESS (English) |
+
+The closest is Zhou et al. (2020), which also trains a CycleGAN on non-parallel data but models F0 explicitly with a wavelet transform and converts spectrum and prosody separately. This project works on mel-spectrograms end to end, which keeps the pipeline simple but leaves F0 implicit.
+
 ## Running it
 ```bash
 python -m venv .venv
@@ -68,6 +81,9 @@ The dataset and trained weights are not included in this repository; the only au
 4. Isola, P. et al. *Image-to-Image Translation with Conditional Adversarial Networks.* CVPR, 2017.
 5. Griffin, D., Lim, J. *Signal Estimation from Modified Short-Time Fourier Transform.* IEEE TASSP, 1984.
 6. Livingstone, S. R., Russo, F. A. *The Ryerson Audio-Visual Database of Emotional Speech and Song (RAVDESS).* PLoS ONE 13(5), 2018.
+7. Luo, Z., Chen, J., Takiguchi, T., Ariki, Y. *Emotional voice conversion using neural networks with arbitrary scales F0 based on wavelet transform.* EURASIP Journal on Audio, Speech, and Music Processing, 2017.
+8. Luo, Z., Chen, J., Takiguchi, T., Ariki, Y. *Neutral-to-emotional voice conversion with cross-wavelet transform F0 using generative adversarial networks.* Signal and Information Processing (SIP) 8, e10, 2019.
+9. Zhou, K., Sisman, B., Li, H. *Transforming spectrum and prosody for emotional voice conversion with non-parallel training data.* Odyssey, 2020.
 
 ## Dataset license
 RAVDESS is released under the Creative Commons BY-NC-SA 4.0 license. The spectrogram figures in this repository are derived from RAVDESS recordings and are shown for non-commercial, educational purposes.

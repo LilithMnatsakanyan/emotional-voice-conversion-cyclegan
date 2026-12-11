@@ -24,3 +24,6 @@ venv/
 .vscode/
 Thumbs.db
 desktop.ini
+
+# Keep the audio sample used in the README
+!assets/audio/*.wav

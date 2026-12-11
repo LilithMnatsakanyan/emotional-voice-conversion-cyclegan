@@ -38,6 +38,8 @@ Training stopped early at epoch 50 of 100. The best checkpoint is from epoch 35 
 
 **Listening check.** Both authors listened to the converted test utterances and compared them with the originals. The scores were not recorded, so no MOS numbers are reported here.
 
+**Listen.** One test utterance from the project: the [neutral input](assets/audio/sample1_neutral_input.wav) and the model's [conversion to angry](assets/audio/sample1_converted_angry.wav) (about 1.5 seconds each; GitHub opens them in its file viewer).
+
 **Experiments.** [`notebooks/experiments/`](notebooks/experiments/) holds 13 other variants tried along the way: a baseline without a replay buffer, weaker or stronger cycle constraints, a one-directional GAN, a feature-matching loss, a supervised paired U-Net, and deeper generators with multi-scale discriminators. Their recorded outcomes are summarized in [`notebooks/experiments/README.md`](notebooks/experiments/README.md).
 
 ## Running it
@@ -52,7 +54,7 @@ Install a CUDA build of PyTorch first to train on a GPU (see [pytorch.org](https
 2. Open `notebooks/cyclegan_emotion_voice_conversion.ipynb` and run the cells in order. Checkpoints go to `models/`, converted audio to `outputs/`.
 3. To try another emotion pair, change `EMOTION_A` and `EMOTION_B` in the first code cell; any two of the eight RAVDESS emotions work.
 
-The dataset, trained weights and generated audio are not included in this repository.
+The dataset and trained weights are not included in this repository; the only audio included is the sample above.
 
 ## Next steps
 - Replace Griffin-Lim with a neural vocoder such as HiFi-GAN for cleaner, less robotic audio.
